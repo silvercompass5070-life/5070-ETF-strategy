@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100세 시대 2026 상장지수펀드 투자 교육 | 노후나침반</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap');
+:root{
+  --bg:#f5f5f0;--bg2:#fff;--brown:#5c3d1e;--brown2:#7a5230;--brown3:#a0724a;
+  --dark:#1a1a1a;--dark2:#2d2d2d;--text:#1a1a1a;--text2:#3d3d3d;
+  --gray:#666;--gray2:#999;--gold:#c8960c;--red:#c0392b;--green:#27ae60;
+  --shadow:0 2px 16px rgba(92,61,30,.12);--shadow2:0 4px 28px rgba(92,61,30,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.site-header{background:linear-gradient(135deg,#0d0d0d 0%,#2d1a0a 60%,var(--brown) 100%);padding:20px 0 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.5);}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:0 24px 16px;}
+.logo{font-family:'Noto Serif KR',serif;font-size:1.25rem;font-weight:700;color:#fff;letter-spacing:1px;}
+.logo em{color:#d4a96a;font-style:normal;}
+.header-badge{background:rgba(255,255,255,.12);color:#d4c0a0;font-size:.72rem;font-weight:500;padding:4px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);}
+.tabs{display:flex;overflow-x:auto;padding:0 16px;gap:2px;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex-shrink:0;padding:10px 16px;background:transparent;border:none;border-bottom:3px solid transparent;color:rgba(255,255,255,.5);font-family:'Noto Sans KR',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .22s;white-space:nowrap;}
+.tab:hover{color:rgba(255,255,255,.88);}
+.tab.active{color:#fff;border-bottom-color:#d4a96a;font-weight:700;}
+.content{display:none;padding:24px 16px 60px;max-width:780px;margin:0 auto;}
+.content.active{display:block;}
+.hero{background:linear-gradient(135deg,#0d0d0d 0%,var(--brown) 100%);border-radius:20px;padding:36px 28px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:var(--shadow2);}
+.hero::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:rgba(212,169,106,.06);border-radius:50%;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.12);color:#d4c0a0;font-size:.73rem;font-weight:600;padding:4px 14px;border-radius:20px;margin-bottom:14px;border:1px solid rgba(255,255,255,.2);}
+.hero h1{font-family:'Noto Serif KR',serif;font-size:clamp(1.3rem,4vw,1.85rem);font-weight:900;color:#fff;line-height:1.45;margin-bottom:12px;position:relative;}
+.hero h1 em{color:#d4a96a;font-style:normal;}
+.hero p{font-size:.88rem;color:rgba(255,255,255,.7);line-height:1.7;position:relative;}
+.card{background:var(--bg2);border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid rgba(92,61,30,.08);}
+.card-title{font-weight:700;font-size:.97rem;color:var(--brown);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.card-body{font-size:.88rem;line-height:1.85;color:var(--text2);}
+.card-body strong{color:var(--brown2);}
+.section-title{font-family:'Noto Serif KR',serif;font-size:1.05rem;font-weight:700;color:var(--text);margin:26px 0 12px;padding-left:12px;border-left:4px solid var(--brown);}
+.highlight{background:#fdf6ee;border:1px solid #e8d5b8;border-left:4px solid var(--brown);border-radius:10px;padding:14px 18px;margin:12px 0;font-size:.9rem;line-height:1.75;color:#3d2810;}
+.highlight strong{color:var(--brown);}
+.warn-box{background:#fff5f5;border:1px solid #fdc5c5;border-left:4px solid var(--red);border-radius:10px;padding:14px 18px;margin:12px 0;font-size:.88rem;line-height:1.75;color:#7b1414;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0;}
+.stat-card{background:var(--bg2);border-radius:12px;padding:18px 14px;text-align:center;box-shadow:var(--shadow);border-top:3px solid var(--brown);}
+.stat-num{font-family:'Noto Serif KR',serif;font-size:1.5rem;font-weight:900;color:var(--brown);margin-bottom:4px;}
+.stat-num.gold{color:var(--gold);}
+.stat-num.green{color:var(--green);}
+.stat-label{font-size:.75rem;color:var(--gray);line-height:1.4;}
+.four-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.four-card{border-radius:12px;padding:18px;box-shadow:var(--shadow);}
+.fc-black{background:var(--dark);color:#fff;}
+.fc-brown{background:var(--brown);color:#fff;}
+.fc-light{background:var(--bg2);border:1px solid #e0d0c0;}
+.four-title{font-size:.88rem;font-weight:700;margin-bottom:8px;}
+.fc-black .four-title{color:#d4a96a;}
+.fc-brown .four-title{color:#ffe0b0;}
+.fc-light .four-title{color:var(--brown);}
+.four-desc{font-size:.8rem;line-height:1.6;opacity:.88;}
+.fc-light .four-desc{color:var(--text2);}
+.criteria-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:12px 0;}
+.criteria-table th{padding:10px 12px;text-align:left;font-weight:700;background:var(--brown);color:#fff;}
+.criteria-table th:last-child{text-align:left;}
+.criteria-table td{padding:10px 12px;border-bottom:1px solid #f0e8e0;color:var(--text2);}
+.criteria-table td:first-child{font-weight:700;color:var(--brown2);width:90px;}
+.criteria-table td:nth-child(2){color:var(--dark);font-weight:600;width:130px;}
+.criteria-table tr:last-child td{border-bottom:none;}
+.age-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.age-card{border-radius:12px;padding:18px;box-shadow:var(--shadow);}
+.age-5060{background:linear-gradient(135deg,#1a1a1a,#3d2810);color:#fff;}
+.age-70{background:linear-gradient(135deg,var(--brown),#c8960c);color:#fff;}
+.age-title{font-size:.88rem;font-weight:700;margin-bottom:12px;opacity:.9;}
+.age-bar{margin-bottom:6px;}
+.age-bar-label{display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:3px;opacity:.85;}
+.age-bar-track{height:10px;border-radius:5px;background:rgba(255,255,255,.2);}
+.age-bar-fill{height:10px;border-radius:5px;transition:width .5s;}
+.fill-stock{background:#d4a96a;}
+.fill-bond{background:#8a6a40;}
+.fill-cash{background:rgba(255,255,255,.5);}
+.step-list{list-style:none;}
+.step-item{display:flex;align-items:flex-start;gap:14px;padding:13px 0;border-bottom:1px solid #f0e8e0;}
+.step-item:last-child{border-bottom:none;}
+.step-num{flex-shrink:0;width:30px;height:30px;background:var(--brown);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;margin-top:1px;}
+.step-num.red{background:var(--red);}
+.step-num.green{background:var(--green);}
+.step-text{font-size:.88rem;line-height:1.75;color:var(--text2);}
+.step-text strong{color:var(--text);font-weight:600;}
+.compare-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.cmp-card{border-radius:12px;padding:18px;box-shadow:var(--shadow);}
+.cmp-bad{background:#fff5f5;border:2px solid #fdc5c5;}
+.cmp-good{background:linear-gradient(135deg,var(--dark),var(--brown));color:#fff;}
+.cmp-title{font-size:.88rem;font-weight:700;margin-bottom:10px;}
+.cmp-bad .cmp-title{color:var(--red);}
+.cmp-good .cmp-title{color:#d4a96a;}
+.cmp-item{font-size:.8rem;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:flex-start;gap:6px;}
+.cmp-bad .cmp-item{color:#6b1414;border-color:rgba(192,57,43,.12);}
+.cmp-good .cmp-item{color:rgba(255,255,255,.88);border-color:rgba(255,255,255,.1);}
+.cmp-item:last-child{border-bottom:none;}
+.calc-wrap{background:var(--bg2);border-radius:14px;padding:22px;box-shadow:var(--shadow);}
+.calc-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.calc-label{font-size:.85rem;color:var(--gray);min-width:100px;font-weight:500;}
+.calc-input{flex:1;min-width:120px;background:var(--bg);border:1px solid #e0d0c0;border-radius:8px;padding:10px 12px;color:var(--text);font-size:.9rem;font-family:'Noto Sans KR',sans-serif;}
+.calc-input:focus{outline:none;border-color:var(--brown);}
+.calc-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--dark),var(--brown));color:#fff;border:none;border-radius:10px;font-size:.97rem;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:opacity .2s;}
+.calc-btn:hover{opacity:.88;}
+.calc-result{display:none;background:#fdf6ee;border:1px solid #e8d5b8;border-radius:10px;padding:16px;margin-top:14px;}
+.calc-result.show{display:block;}
+.result-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e8d5b8;font-size:.88rem;}
+.result-row:last-child{border-bottom:none;}
+.result-key{color:var(--gray);}
+.result-val{font-weight:700;color:var(--brown);}
+.result-val.big{font-size:1.1rem;color:var(--dark);}
+.result-val.green{color:var(--green);}
+.principle-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.pr-card{border-radius:12px;padding:18px;text-align:center;box-shadow:var(--shadow);}
+.pr-1{background:var(--dark);color:#fff;}
+.pr-2{background:var(--bg2);border:2px solid var(--brown);}
+.pr-3{background:var(--bg2);border:2px solid var(--dark);}
+.pr-4{background:var(--brown);color:#fff;}
+.pr-num{font-family:'Noto Serif KR',serif;font-size:1.5rem;font-weight:900;margin-bottom:6px;opacity:.7;}
+.pr-1 .pr-num,.pr-4 .pr-num{color:rgba(255,255,255,.4);}
+.pr-2 .pr-num,.pr-3 .pr-num{color:rgba(0,0,0,.15);}
+.pr-title{font-size:.9rem;font-weight:700;margin-bottom:6px;}
+.pr-1 .pr-title{color:#d4a96a;}
+.pr-2 .pr-title{color:var(--brown);}
+.pr-3 .pr-title{color:var(--dark);}
+.pr-4 .pr-title{color:#ffe0b0;}
+.pr-desc{font-size:.78rem;line-height:1.55;opacity:.82;}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #f0e8e0;cursor:pointer;}
+.check-item:last-child{border-bottom:none;}
+.check-box{flex-shrink:0;width:22px;height:22px;border:2px solid var(--brown);border-radius:5px;display:flex;align-items:center;justify-content:center;margin-top:1px;font-size:.8rem;color:transparent;transition:all .2s;}
+.check-item.checked .check-box{background:var(--brown);color:#fff;}
+.check-text{font-size:.88rem;line-height:1.65;color:var(--text2);}
+.check-item.checked .check-text{text-decoration:line-through;color:var(--gray2);}
+.check-progress{background:#e8d5b8;border-radius:4px;height:7px;margin:14px 0 6px;}
+.check-bar{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--brown),var(--gold));transition:width .4s;}
+.check-count{font-size:.82rem;color:var(--gray);text-align:right;}
+.link-section{background:linear-gradient(135deg,#0d0d0d,var(--brown));border-radius:14px;padding:22px;text-align:center;margin-top:20px;box-shadow:var(--shadow2);}
+.link-title{font-size:.97rem;font-weight:700;color:#fff;margin-bottom:14px;}
+.link-btn{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:13px 18px;margin-bottom:9px;color:#fff;text-decoration:none;font-size:.88rem;font-weight:500;transition:all .2s;}
+.link-btn:hover{background:rgba(255,255,255,.2);}
+.link-btn span{color:#d4a96a;margin-right:8px;}
+.site-footer{text-align:center;padding:26px 20px;border-top:1px solid #e8d5b8;color:var(--gray2);font-size:.78rem;line-height:1.8;background:var(--bg2);}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo">🧭 노후<em>나침반</em></div>
+    <div class="header-badge">5070 은퇴 금융 길잡이</div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" onclick="showTab(0)">📌 핵심 요약</button>
+    <button class="tab" onclick="showTab(1)">📊 종목 선택 기준</button>
+    <button class="tab" onclick="showTab(2)">⚠️ 실수 방지</button>
+    <button class="tab" onclick="showTab(3)">💰 인출 전략</button>
+    <button class="tab" onclick="showTab(4)">🧮 수수료 계산기</button>
+    <button class="tab" onclick="showTab(5)">✅ 실천 체크리스트</button>
+  </nav>
+</header>
+
+<!-- TAB 0 -->
+<div class="content active" id="tab0">
+  <div class="hero">
+    <div class="hero-badge">5070 세대 노후 자산 관리 통합 보고서</div>
+    <h1>100세 시대의 동반자<br><em>2026 상장지수펀드 투자 교육</em></h1>
+    <p>축적에서 인출로 전환되는 시점의 자산 재배치<br>원금 훼손을 최소화하는 시스템적 현금 흐름 창출</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-num">300조</div><div class="stat-label">국내 상장지수펀드 시장 규모<br>재테크 필수 인프라</div></div>
+    <div class="stat-card"><div class="stat-num gold">3,500만</div><div class="stat-label">수수료 0.1% 차이가<br>20년 후 만드는 격차(원)</div></div>
+    <div class="stat-card"><div class="stat-num green">1.7억</div><div class="stat-label">1,000만 원 × 연 10%<br>30년 복리 결과</div></div>
+  </div>
+
+  <div class="section-title">4원칙 — 지속하는 힘이 곧 돈이 됩니다</div>
+  <div class="principle-grid">
+    <div class="pr-card pr-1"><div class="pr-num">1</div><div class="pr-title">지수 추종</div><div class="pr-desc">검증된 시장 우상향에 투자. 스탠더드앤드푸어스 500·나스닥 100</div></div>
+    <div class="pr-card pr-2"><div class="pr-num">2</div><div class="pr-title">저비용</div><div class="pr-desc">수수료 최소화로 복리 극대화. 합성총보수 0.1% 미만 필수</div></div>
+    <div class="pr-card pr-3"><div class="pr-num">3</div><div class="pr-title">분산 투자</div><div class="pr-desc">리스크 최소화 및 4% 인출 규칙 준수. 테마주 10% 미만</div></div>
+    <div class="pr-card pr-4"><div class="pr-num">4</div><div class="pr-title">장기 보유</div><div class="pr-desc">2026 인공지능·반도체 트렌드의 장기 향유. 습관의 승리</div></div>
+  </div>
+
+  <div class="section-title">2026년 메가 트렌드</div>
+  <div class="four-grid">
+    <div class="four-card fc-black">
+      <div class="four-title">🤖 인공지능·반도체</div>
+      <div class="four-desc">산업 구조의 근본적 재편. 2026년 투자의 최상위 포식자. 2027년 고점을 향한 반도체 장기 호황 진입</div>
+    </div>
+    <div class="four-card fc-brown">
+      <div class="four-title">🚢 조·방·원 테마</div>
+      <div class="four-desc">조선·방산·원자력. 실적 기반 이익 성장. 단, 전체 자산의 10% 미만으로 엄격히 통제</div>
+    </div>
+    <div class="four-card fc-light">
+      <div class="four-title">🏛️ 스탠더드앤드푸어스 500</div>
+      <div class="four-desc">은퇴 자산 90% 배분 기초 자산. 미국 최고 우량 기업 500개 분산. 가장 안정적인 지수</div>
+    </div>
+    <div class="four-card fc-light">
+      <div class="four-title">💻 나스닥 100</div>
+      <div class="four-desc">글로벌 혁신 기술 기업 100개 집중. 스탠더드앤드푸어스 500 대비 높은 성장성 주입</div>
+    </div>
+  </div>
+
+  <div class="link-section">
+    <div class="link-title">🧭 노후나침반 채널 바로가기</div>
+    <a class="link-btn" href="https://blog.naver.com/nohu_nachimban" target="_blank"><span>📝</span> 네이버 블로그에서 더 자세히 보기</a>
+    <a class="link-btn" href="https://youtube.com/channel/UCAGQIQKaCIjlEOoFVuim4kw?si=pODLoxXqpqHf9F3b" target="_blank"><span>▶</span> 유튜브 채널 바로가기</a>
+  </div>
+</div>
+
+<!-- TAB 1 -->
+<div class="content" id="tab1">
+  <div class="hero">
+    <div class="hero-badge">종목 선택 완전 가이드</div>
+    <h1>좋은 상장지수펀드<br><em>5가지 절대 기준</em></h1>
+    <p>이름이 같다고 동일한 상품이 아닙니다<br>환금성 확보와 수수료 누수 방지를 위한 엄격한 필터링 규격</p>
+  </div>
+
+  <div class="section-title">5가지 절대 선택 기준</div>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table class="criteria-table">
+      <thead><tr><th>기준</th><th>규격</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>순자산 규모</td><td>최소 500억<br>(1,000억 권장)</td><td>안정적 운용 및 조기 상장폐지 리스크 차단</td></tr>
+        <tr><td>일일 거래량</td><td>하루 최소 5만 주</td><td>즉각적인 환금성 및 매수·매도 호가 공백 방지</td></tr>
+        <tr><td>괴리율</td><td>1% 미만 유지</td><td>시장 가격과 실제 순자산가치 간 오차 최소화</td></tr>
+        <tr><td>상장 기간</td><td>1년 이상</td><td>1사이클 이상의 시장 검증 및 운용 안정성 확인</td></tr>
+        <tr><td>비용 구조</td><td>합성총보수 필수 점검</td><td>숨겨진 수수료 확인으로 장기 복리 수익률 누수 방지</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">2026년 추천 상품 비교</div>
+  <div class="compare-wrap">
+    <div class="cmp-card cmp-good">
+      <div class="cmp-title">🏆 케이비자산운용 라이즈</div>
+      <div class="cmp-item">✓ 목적: 극한의 비용 통제로 장기 수익률 극대화</div>
+      <div class="cmp-item">✓ 라이즈 스탠더드앤드푸어스 500: 업계 최저 총보수 0.0047%</div>
+      <div class="cmp-item">✓ 라이즈 나스닥 100: 업계 최저 총보수 0.0062%</div>
+      <div class="cmp-item">✓ 적합도: 단 한 푼의 수수료 누수도 허용하지 않는 초장기 적립식 투자자</div>
+    </div>
+    <div class="cmp-card" style="background:#fdf6ee;border:2px solid #e8d5b8;">
+      <div class="cmp-title" style="color:var(--brown);">📊 삼성자산운용 코덱스</div>
+      <div class="cmp-item" style="color:var(--text2);border-color:#e8d5b8;">▪ 목적: 압도적 시장 점유율 기반의 안정적 환금성 확보</div>
+      <div class="cmp-item" style="color:var(--text2);border-color:#e8d5b8;">▪ 코덱스 미국 스탠더드앤드푸어스 500 / 나스닥 100</div>
+      <div class="cmp-item" style="color:var(--text2);border-color:#e8d5b8;">▪ 특징: 시장 내 가장 높은 브랜드 인지도와 압도적 일일 거래량</div>
+      <div class="cmp-item" style="color:var(--text2);border-color:#e8d5b8;">▪ 적합도: 대규모 자금 운용 시 매매 손실 방지와 안정적 매매 최우선</div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    💡 <strong>국내 상장 해외 상장지수펀드의 3대 장점</strong><br>
+    ① 늦은 밤 미국 시장 개장을 기다릴 필요 없이 한국 낮 시간에 실시간 매매 가능<br>
+    ② 수익 실현 시 양도소득세가 아닌 '매매차익 배당소득세(15.4%)' 적용<br>
+    ③ 개인종합자산관리계좌 및 개인형 퇴직연금 계좌와 결합 시 시너지 극대화
+  </div>
+</div>
+
+<!-- TAB 2 -->
+<div class="content" id="tab2">
+  <div class="hero">
+    <div class="hero-badge">절대로 하면 안 되는 실수</div>
+    <h1>이 두 가지 실수가<br><em>노후 자산을 무너뜨립니다</em></h1>
+    <p>익숙함이 자산의 손실을 부릅니다</p>
+  </div>
+
+  <div class="section-title">실수 1 — 은행 창구 가입</div>
+  <div class="compare-wrap">
+    <div class="cmp-card cmp-bad">
+      <div class="cmp-title">❌ 은행 창구 가입</div>
+      <div class="cmp-item">✗ 특정금전신탁 이용 시 추가 수수료 발생</div>
+      <div class="cmp-item">✗ 시장 급변 시 실시간 매매 및 당일 매도 불가능</div>
+      <div class="cmp-item">✗ 숨겨진 비용과 경직성 동반</div>
+    </div>
+    <div class="cmp-card cmp-good">
+      <div class="cmp-title">✅ 증권 계좌 직접 거래</div>
+      <div class="cmp-item">✓ 온라인·모바일 거래 시 비용 최대 10배 절감</div>
+      <div class="cmp-item">✓ 시장 급변 시 즉각적인 포지션 조정 가능</div>
+      <div class="cmp-item">✓ 반드시 모바일 증권 계좌를 직접 운용</div>
+    </div>
+  </div>
+
+  <div class="section-title">실수 2 — 고위험 레버리지 투자</div>
+  <div class="warn-box">
+    ⚠️ <strong>음의 복리 효과 — 은퇴 자산의 최대 리스크</strong><br><br>
+    경고 대상: 삼성전자·에스케이하이닉스 2배 레버리지 상장지수펀드<br>
+    핵심 위험: 장기 보유 시 주가 횡보만으로도 원금이 소멸하는 음의 복리 효과 발생<br>
+    전문가 시각: 증권사 최고경영자 10명 중 9명이 꼽은 은퇴 자산의 '최대 리스크'
+  </div>
+
+  <div class="section-title">상장폐지 걱정은 No! — 안전망 구조</div>
+  <div class="card">
+    <div class="card-title">🔒 투자자 자산은 완벽하게 보호됩니다</div>
+    <div class="card-body">
+      ▪ <strong>자산의 철저한 분리:</strong> 자산운용사의 고유 자산과 투자자의 자산은 엄격히 격리되어 신탁은행에 보관됩니다<br>
+      ▪ <strong>안전한 청산 프로세스:</strong> 상장폐지 시, 보관된 실제 가치만큼 투자자에게 '해지상환금'으로 즉각 지급됩니다<br>
+      ▪ 순자산 50억 미만 소규모 상장지수펀드의 상장폐지가 증가하고 있으나, 원금 증발의 위험은 없습니다
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3 -->
+<div class="content" id="tab3">
+  <div class="hero">
+    <div class="hero-badge">은퇴자의 황금 수칙</div>
+    <h1>4% 인출 규칙과<br><em>나이별 자산 배분</em></h1>
+    <p>자산의 고갈을 완벽하게 통제하는 인출 엔지니어링</p>
+  </div>
+
+  <div class="section-title">4% 인출 규칙 — 2026년 업데이트</div>
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-num" style="color:var(--red);text-decoration:line-through;">4%</div><div class="stat-label">기존 안전 인출률</div></div>
+    <div class="stat-card"><div class="stat-num green">3.9%</div><div class="stat-label">2026년 보수적 권장<br>인출률</div></div>
+    <div class="stat-card"><div class="stat-num">38년+</div><div class="stat-label">5억 보유 시 3.9%<br>적용 시 원금 유지 기간</div></div>
+  </div>
+
+  <div class="highlight">
+    💡 <strong>4% 규칙 작동 원리</strong><br>
+    은퇴 첫해: 전체 자산의 3.9~4%를 인출하여 생활비로 사용<br>
+    이듬해부터: 전년도 인출액에 물가 상승률만 반영하여 인출<br>
+    결과: 보수적 기준 적용 시 자산 고갈 위험을 <strong>90% 이상 차단 가능</strong>
+  </div>
+
+  <div class="section-title">100-나이 법칙 — 나이별 맞춤 배분</div>
+  <div class="age-grid">
+    <div class="age-card age-5060">
+      <div class="age-title">50~60대 초반<br>인플레이션 방어 중심</div>
+      <div class="age-bar">
+        <div class="age-bar-label"><span>주식</span><span>60%</span></div>
+        <div class="age-bar-track"><div class="age-bar-fill fill-stock" style="width:60%;"></div></div>
+      </div>
+      <div class="age-bar">
+        <div class="age-bar-label"><span>채권</span><span>30%</span></div>
+        <div class="age-bar-track"><div class="age-bar-fill fill-bond" style="width:30%;"></div></div>
+      </div>
+      <div class="age-bar">
+        <div class="age-bar-label"><span>현금</span><span>10%</span></div>
+        <div class="age-bar-track"><div class="age-bar-fill fill-cash" style="width:10%;"></div></div>
+      </div>
+    </div>
+    <div class="age-card age-70">
+      <div class="age-title">70대 이상<br>안정성·현금 흐름 중심</div>
+      <div class="age-bar">
+        <div class="age-bar-label"><span>주식</span><span>40%</span></div>
+        <div class="age-bar-track"><div class="age-bar-fill fill-stock" style="width:40%;"></div></div>
+      </div>
+      <div class="age-bar">
+        <div class="age-bar-label"><span>채권</span><span>40%</span></div>
+        <div class="age-bar-track"><div class="age-bar-fill fill-bond" style="width:40%;"></div></div>
+      </div>
+      <div class="age-bar">
+        <div class="age-bar-label"><span>현금</span><span>20%</span></div>
+        <div class="age-bar-track"><div class="age-bar-fill fill-cash" style="width:20%;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">연 1회 비중 재조정의 마법</div>
+  <div class="card">
+    <div class="card-title">⚖️ 감정이 아닌 수치에 기반한 기계적 관리</div>
+    <div class="card-body">
+      ▪ <strong>비율 유지:</strong> 정해진 자산 배분 비율(예: 6대 4)이 깨졌을 때 계좌를 기계적으로 조정<br>
+      ▪ <strong>자동화된 저가 매수:</strong> 비싸진 자산을 팔아 수익 실현하고 상대적으로 싸진 자산을 더 담아<br>자연스럽게 고점 매도·저점 매수 효과 발생<br>
+      ▪ <strong>심리전 승리법:</strong> 정해진 날짜에 기계적으로 매수하는 적립식 투자 + 폭락장은 우량 자산을 저가에 매수하는 '세일 기간'으로 인식 + 계좌를 자주 보지 않는 것이 승리 비결
+    </div>
+  </div>
+</div>
+
+<!-- TAB 4 -->
+<div class="content" id="tab4">
+  <div class="hero">
+    <div class="hero-badge">수수료의 진실</div>
+    <h1>수수료 0.1%가<br><em>만드는 3,500만 원의 기적</em></h1>
+    <p>비용 통제는 가장 확실한 수익 창출입니다</p>
+  </div>
+
+  <div class="section-title">수수료 차이 시뮬레이터</div>
+  <div class="calc-wrap">
+    <div class="calc-row">
+      <div class="calc-label">투자 원금</div>
+      <input class="calc-input" type="number" id="principal" value="100000000">
+      <span style="color:var(--gray);font-size:.85rem;">원</span>
+    </div>
+    <div class="calc-row">
+      <div class="calc-label">연평균 수익률</div>
+      <input class="calc-input" type="number" id="rate" value="8" step="0.5">
+      <span style="color:var(--gray);font-size:.85rem;">%</span>
+    </div>
+    <div class="calc-row">
+      <div class="calc-label">투자 기간</div>
+      <input class="calc-input" type="number" id="years" value="20">
+      <span style="color:var(--gray);font-size:.85rem;">년</span>
+    </div>
+    <div class="calc-row">
+      <div class="calc-label">초저비용 총보수</div>
+      <input class="calc-input" type="number" id="lowFee" value="0.07" step="0.01">
+      <span style="color:var(--gray);font-size:.85rem;">%</span>
+    </div>
+    <div class="calc-row">
+      <div class="calc-label">고비용 총보수</div>
+      <input class="calc-input" type="number" id="highFee" value="0.50" step="0.01">
+      <span style="color:var(--gray);font-size:.85rem;">%</span>
+    </div>
+    <button class="calc-btn" onclick="calcFee()">💰 수수료 차이 계산하기</button>
+    <div class="calc-result" id="feeResult">
+      <div class="result-row"><span class="result-key">초저비용 최종 자산</span><span class="result-val big" id="f-low"></span></div>
+      <div class="result-row"><span class="result-key">고비용 최종 자산</span><span class="result-val" id="f-high"></span></div>
+      <div class="result-row"><span class="result-key">수수료 차이로 인한 손실</span><span class="result-val" id="f-gap" style="color:var(--red);"></span></div>
+      <div class="result-row"><span class="result-key">수익률 향상 효과</span><span class="result-val green" id="f-ratio"></span></div>
+    </div>
+  </div>
+
+  <div class="section-title">복리의 유산 계산기</div>
+  <div class="calc-wrap">
+    <div class="calc-row">
+      <div class="calc-label">초기 투자금</div>
+      <input class="calc-input" type="number" id="legacy" value="10000000">
+      <span style="color:var(--gray);font-size:.85rem;">원</span>
+    </div>
+    <div class="calc-row">
+      <div class="calc-label">연 수익률</div>
+      <input class="calc-input" type="number" id="legacyRate" value="10" step="0.5">
+      <span style="color:var(--gray);font-size:.85rem;">%</span>
+    </div>
+    <div class="calc-row">
+      <div class="calc-label">투자 기간</div>
+      <input class="calc-input" type="number" id="legacyYears" value="30">
+      <span style="color:var(--gray);font-size:.85rem;">년</span>
+    </div>
+    <button class="calc-btn" onclick="calcLegacy()">🏦 복리 유산 계산하기</button>
+    <div class="calc-result" id="legacyResult">
+      <div class="result-row"><span class="result-key">초기 투자금</span><span class="result-val" id="l-init"></span></div>
+      <div class="result-row"><span class="result-key">최종 자산</span><span class="result-val big" id="l-final"></span></div>
+      <div class="result-row"><span class="result-key">수익금</span><span class="result-val green" id="l-gain"></span></div>
+      <div class="result-row"><span class="result-key">원금 대비 배수</span><span class="result-val" id="l-mult"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 5 -->
+<div class="content" id="tab5">
+  <div class="hero">
+    <div class="hero-badge">오늘 바로 실천</div>
+    <h1>시니어 상장지수펀드<br><em>9단계 실천 체크리스트</em></h1>
+    <p>평온한 노후, 지금 바로 원칙 있는 투자를 시작하세요</p>
+  </div>
+
+  <div class="section-title">실천 체크리스트</div>
+  <div class="card">
+    <div class="check-progress"><div class="check-bar" id="checkBar" style="width:0%;"></div></div>
+    <div class="check-count" id="checkCount">0 / 9 완료</div><br>
+    <div id="checklist">
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text"><strong>모바일 증권 계좌 개설</strong> — 은행 창구 대신 모바일 증권 앱으로 직접 계좌 개설 (비용 최대 10배 절감)</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text"><strong>보유 상장지수펀드 합성총보수 확인</strong> — 0.1% 이하인지 점검, 초과 시 저비용 상품으로 교체 검토</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text"><strong>레버리지 상품 비중 점검</strong> — 레버리지 투자가 있다면 즉시 비중 축소 또는 청산</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text"><strong>나이별 자산 배분 확인</strong> — 50~60대 주식 60%·채권 30%·현금 10% / 70대 주식 40%·채권 40%·현금 20%</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text"><strong>연간 인출액 4% 이하 점검</strong> — 전체 자산의 3.9~4% 이내로 생활비 인출 계획 수립</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text"><strong>테마주 비중 10% 미만 확인</strong> — 조·방·원 등 테마주는 전체 자산의 10% 미만으로 엄격히 통제</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text"><strong>연 1회 비중 재조정 일정 등록</strong> — 매년 생일 또는 연초에 자산 비중 재조정 캘린더 등록</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text"><strong>개인종합자산관리계좌 활용 여부 확인</strong> — 국내 상장 해외 상장지수펀드를 개인종합자산관리계좌·개인형 퇴직연금 안에서 운용 중인지 점검</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text"><strong>적립식 투자 시작</strong> — 정해진 날짜에 기계적으로 매수하는 적립식 투자 설정 (시장 감정에 흔들리지 않기)</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">자가 점검 3가지 질문</div>
+  <div class="card">
+    <div class="card-body">
+      👉 <strong>1.</strong> 지금 보유한 상장지수펀드의 합성총보수가 0.1% 이하인지 확인해보셨나요?<br><br>
+      👉 <strong>2.</strong> 연간 인출액이 전체 자산의 4% 이하로 관리되고 있나요?<br><br>
+      👉 <strong>3.</strong> 보유 자산 중 레버리지 상품이나 단일 종목 비중이 10%를 넘지는 않나요?
+    </div>
+  </div>
+
+  <div class="link-section">
+    <div class="link-title">📚 더 많은 노후 금융 정보</div>
+    <a class="link-btn" href="https://blog.naver.com/nohu_nachimban" target="_blank"><span>📝</span> 노후나침반 네이버 블로그</a>
+    <a class="link-btn" href="https://youtube.com/channel/UCAGQIQKaCIjlEOoFVuim4kw?si=pODLoxXqpqHf9F3b" target="_blank"><span>▶</span> 노후나침반 유튜브 채널</a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div style="color:var(--brown);font-weight:700;margin-bottom:6px;">🧭 노후나침반</div>
+  50~70대 시니어를 위한 은퇴 금융 길잡이<br>
+  본 자료는 교육 목적으로 제작되었으며 투자 권유가 아닙니다.<br>
+  투자는 본인의 판단과 책임 하에 결정하시기 바랍니다.
+</footer>
+
+<script>
+function showTab(n){
+  document.querySelectorAll('.content').forEach((c,i)=>c.classList.toggle('active',i===n));
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
+function calcFee(){
+  const p=parseFloat(document.getElementById('principal').value)||0;
+  const r=parseFloat(document.getElementById('rate').value)/100||0;
+  const y=parseFloat(document.getElementById('years').value)||0;
+  const lf=parseFloat(document.getElementById('lowFee').value)/100||0;
+  const hf=parseFloat(document.getElementById('highFee').value)/100||0;
+  const low=p*Math.pow(1+(r-lf),y);
+  const high=p*Math.pow(1+(r-hf),y);
+  const gap=low-high;
+  document.getElementById('f-low').textContent=fmt(low);
+  document.getElementById('f-high').textContent=fmt(high);
+  document.getElementById('f-gap').textContent=fmt(gap);
+  document.getElementById('f-ratio').textContent=(gap/high*100).toFixed(1)+'% 더 많음';
+  document.getElementById('feeResult').classList.add('show');
+}
+function calcLegacy(){
+  const p=parseFloat(document.getElementById('legacy').value)||0;
+  const r=parseFloat(document.getElementById('legacyRate').value)/100||0;
+  const y=parseFloat(document.getElementById('legacyYears').value)||0;
+  const final=p*Math.pow(1+r,y);
+  const gain=final-p;
+  document.getElementById('l-init').textContent=fmt(p);
+  document.getElementById('l-final').textContent=fmt(final);
+  document.getElementById('l-gain').textContent=fmt(gain);
+  document.getElementById('l-mult').textContent=(final/p).toFixed(1)+'배';
+  document.getElementById('legacyResult').classList.add('show');
+}
+function toggleCheck(item){
+  item.classList.toggle('checked');
+  const total=document.querySelectorAll('#checklist .check-item').length;
+  const done=document.querySelectorAll('#checklist .check-item.checked').length;
+  document.getElementById('checkBar').style.width=(done/total*100)+'%';
+  document.getElementById('checkCount').textContent=done+' / '+total+' 완료';
+}
+</script>
+</body>
+</html>
